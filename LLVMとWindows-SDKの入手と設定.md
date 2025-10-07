@@ -59,6 +59,12 @@ i686-windows | Intel 32bit版
 arm64-windows | ARM64版 
 
 
+## 参考資料
+
+- https://llvm.org/
+- https://en.wikipedia.org/wiki/LLVM [ja](https://ja.wikipedia.org/wiki/LLVM)
+- [LLVMに関する解説1](https://zenn.dev/timoneko/articles/eaeea1a6c58b26)
+
 
 
 
