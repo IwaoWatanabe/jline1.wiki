@@ -3,7 +3,7 @@ ARM64のDDLの再ビルドのために、LLVM/Clang と Windows SDKを利用し�
 
 ## LLVMの導入
 
-LLVMの導入は wingetでできます。ただしこれが完了した状態では、基本ツールが入るだけでライブラリやクラスコンパイル関連は含まれません。
+LLVMの導入は wingetでできます。ただしこれが完了した状態では、基本ツールが入るだけでライブラリやクロスコンパイル関連は含まれません。
 
 ```cmd
 winget install --scope machine LLVM.LLVM
@@ -13,6 +13,7 @@ winget install --scope machine LLVM.LLVM
 
 ```cmd
 set PATH=%PATH%;C:\Program Files\LLVM\bin
+title Work for LLVM
 ```
 
 ## Windows SDKの導入
@@ -44,7 +45,7 @@ winget install -e --id Microsoft.VisualStudio.2022.BuildTools
 以上のツールの導入が完了していれば、`clang` コマンドが利用できるようになります。
 パラメータに C/C++ のソースコードを指定することでコンパイル処理が始まります。
 
-対象アーキテクチャ(CPU種別)は、`--target`オプションで調整できます。 `-c` オプションは ソースコードをコンパイルするまでの指定で、ライブラリとのビルドは行わない指示になります。いったんこの状態でコマンドを流し、ツールの導入確認を行います。
+対象アーキテクチャ(CPU種別)は、`--target`オプションで調整できます。 `-c` オプションは ソースコードをコンパイルするまでの指定で、ライブラリとのリンクは行わない指示になります。いったんこの状態でコマンドを流し、ツールの導入確認を行います。
 
 ```
 clang --target=arm64-windows -c your_jni_code.cpp -o your_jni_code.o
