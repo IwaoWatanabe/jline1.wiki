@@ -9,6 +9,8 @@ JLine1のWindows版は、キーボード入力とコンソール画面の大き�
 それからSJISテキストの入力がうまくできていなかった問題も同時に解決しています。
 ただし、いわゆる全角文字を削除したときに、通常2文字スペースバックすべき処理が解決できていません。（もとからあるバグ)
 
+- [JLine1 API Reference](https://iwaowatanabe.github.io/jline1/)
+
 ## 本家
 
 - https://jline.org/
