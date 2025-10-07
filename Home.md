@@ -28,4 +28,6 @@ dependencies {
 
 - https://jline.org/
 - https://github.com/jline/jline1
+- https://sourceforge.net/projects/jline/  ←　ここで開発が始まった
+
 
