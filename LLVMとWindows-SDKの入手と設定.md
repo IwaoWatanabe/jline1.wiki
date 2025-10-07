@@ -9,7 +9,11 @@ LLVMの導入は wingetでできます。ただしこれが完了した状態で
 winget install --scope machine LLVM.LLVM
 ```
 
-その後 `C:\Program Files\LLVM\bin` にパスを通るように調整します。
+その後 `C:\Program Files\LLVM\bin` にパスを通るように調整します。作業時にコマンドプロンプトから次のコマンドを流すのでもよいです。
+
+```cmd
+set PATH=%PATH%;C:\Program Files\LLVM\bin
+```
 
 ## Windows SDKの導入
 
@@ -31,17 +35,33 @@ winget install -e --id Microsoft.VisualStudio.2022.BuildTools
 - Windows用 C++ CMake ツール
 - Windows 10 SDK または Windows 11 SDK
 
-## ツール導入確認
-
-
-
-clang --target=arm64-windows -c your_jni_code.cpp -o your_jni_code.o
-
-
-
-
-
 
 <img width="1500" height="937" alt="image" src="https://github.com/user-attachments/assets/29582bc4-a550-40fe-9d41-1b69bc2fa33f" />
+
+
+## ツール導入確認
+
+以上のツールの導入が完了していれば、`clang` コマンドが利用できるようになります。
+パラメータに C/C++ のソースコードを指定することでコンパイル処理が始まります。
+
+対象アーキテクチャ(CPU種別)は、`--target`オプションで調整できます。 `-c` オプションは ソースコードをコンパイルするまでの指定で、ライブラリとのビルドは行わない指示になります。いったんこの状態でコマンドを流し、ツールの導入確認を行います。
+
+```
+clang --target=arm64-windows -c your_jni_code.cpp -o your_jni_code.o
+```
+
+ターゲット名としては、以下が指定できます。
+
+ターゲット名|対象
+-----------|---------
+x86_64-windows | Intel 64bit版 (AMDも含む）
+i686-windows | Intel 32bit版
+arm64-windows | ARM64版 
+
+
+
+
+
+
 
 
